@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>جعبه لایتنر دانشگاه فرهنگیان | روانشناسی تربیتی و دروس تربیت‌معلم</title>
+<meta name="description" content="جعبه لایتنر دیجیتال ویژهٔ دانشجومعلمان دانشگاه فرهنگیان — مرور دروسی مثل روانشناسی تربیتی به روش تکرار فاصله‌دار.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#16262a">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="جعبه لایتنر">
+<style>
+  :root{
+    --bg:#16262a;
+    --bg-alt:#1e343a;
+    --bg-alt-2:#25404638;
+    --paper:#f3ead8;
+    --paper-alt:#eae0cb;
+    --ink:#211d17;
+    --ink-soft:#5a5346;
+    --ink-invert:#f3ead8;
+    --ink-invert-soft:#c9c0ab;
+    --brass:#1f56b0;
+    --brass-soft:#7fb0f2;
+    --brass-dark:#153a72;
+    --face-back-bg:#dde9f9;
+    --face-back-ink:#122a52;
+    --line:#3a5158;
+    --box1:#c1543a;
+    --box2:#c99a46;
+    --box3:#8c8c4a;
+    --box4:#3f7a6e;
+    --box5:#2e5339;
+    --danger:#b5482c;
+    --radius-s:6px;
+    --radius-m:10px;
+    --shadow-card: 0 10px 24px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+    --font-display: 'Vazirmatn', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% -10%, #23424a 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, #1c3238 0%, transparent 40%),
+      var(--bg);
+    color:var(--ink-invert);
+    font-family:var(--font-display);
+    min-height:100vh;
+    line-height:1.6;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:3px solid var(--brass-soft); outline-offset:2px;}
+
+  /* ---------- layout shell ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px;}
+  header.top{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+    padding-bottom:22px; border-bottom:1px solid var(--line); margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; gap:14px; align-items:center;}
+  .brand-mark{
+    width:56px;height:56px;border-radius:10px;
+    background:#f3ead8;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 10px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.15);
+    flex:none; overflow:hidden; padding:6px;
+  }
+  .brand-mark img{width:100%;height:100%;object-fit:contain;display:block;}
+  .brand-mark svg{width:32px;height:32px;}
+  .brand h1{font-size:1.4rem;margin:0 0 2px;font-weight:800;letter-spacing:.2px;}
+  .brand .uni-name{font-size:.82rem; color:var(--brass-soft); font-weight:700; display:block; margin-bottom:2px;}
+  .brand p{margin:0;color:var(--ink-invert-soft);font-size:.86rem;}
+  .festival-tag{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em;
+    color:var(--bg); background:var(--brass-soft); padding:5px 10px;border-radius:999px;
+    white-space:nowrap; font-weight:700;
+  }
+  .logo-missing-note{
+    font-size:.72rem; color:var(--ink-invert-soft); background:var(--bg-alt); border:1px dashed var(--line);
+    border-radius:8px; padding:8px 12px; margin-bottom:18px; display:none;
+  }
+  .logo-missing-note.show{display:block;}
+
+  nav.tabs{
+    display:flex; gap:6px; background:var(--bg-alt); padding:6px; border-radius:12px;
+    margin-bottom:26px; flex-wrap:wrap; border:1px solid var(--line);
+  }
+  nav.tabs button{
+    flex:1 1 auto; min-width:110px; background:transparent; border:none; color:var(--ink-invert-soft);
+    padding:10px 14px; border-radius:9px; font-size:.92rem; font-weight:600; transition:background .15s,color .15s;
+  }
+  nav.tabs button.active{background:var(--brass); color:#fff;}
+  nav.tabs button:not(.active):hover{background:var(--bg-alt-2); color:var(--ink-invert);}
+
+  .panel{display:none; animation:fade .25s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){
+    .panel{animation:none;} .flip-inner{transition:none !important;} .drawer{transition:none !important;}
+  }
+
+  h2.section-title{font-size:1.15rem; margin:0 0 4px; font-weight:800;}
+  p.section-sub{margin:0 0 20px; color:var(--ink-invert-soft); font-size:.9rem;}
+
+  /* ---------- card catalog cabinet (signature element) ---------- */
+  .cabinet{
+    background:linear-gradient(180deg, #2a4147 0%, #1c2f34 100%);
+    border:1px solid var(--line); border-radius:14px; padding:16px;
+    box-shadow:var(--shadow-card);
+    margin-bottom:24px;
+  }
+  .drawer{
+    display:flex; align-items:center; gap:14px;
+    background:var(--paper); color:var(--ink);
+    border-radius:var(--radius-s);
+    padding:12px 16px; margin-bottom:8px;
+    box-shadow:0 3px 0 rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.05);
+    position:relative; overflow:hidden;
+    transition:transform .15s ease;
+  }
+  .drawer:last-child{margin-bottom:0;}
+  .drawer:hover{transform:translateX(-4px);}
+  html[dir="rtl"] .drawer:hover{transform:translateX(4px);}
+  .drawer .handle{
+    width:34px;height:34px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 35% 30%, var(--brass-soft), var(--brass) 60%, var(--brass-dark) 100%);
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.15), 0 2px 4px rgba(0,0,0,.3);
+  }
+  .drawer .tab{
+    font-family:var(--font-mono); font-weight:700; font-size:.78rem;
+    color:#fff; padding:3px 9px; border-radius:5px; flex:none;
+  }
+  .drawer .label{flex:1; min-width:0;}
+  .drawer .label b{display:block; font-size:.98rem;}
+  .drawer .label span{font-size:.78rem; color:var(--ink-soft);}
+  .drawer .count{
+    font-family:var(--font-mono); font-weight:700; font-size:1.3rem; flex:none;
+    min-width:38px; text-align:center;
+  }
+  .drawer .peek{
+    position:absolute; inset-inline-end:-10px; top:50%; transform:translateY(-50%);
+    width:26px; height:38px; background:var(--paper-alt);
+    border:1px solid rgba(0,0,0,.12); border-radius:3px; opacity:.5;
+  }
+
+  /* ---------- generic surfaces ---------- */
+  .card-surface{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:14px;
+    padding:22px; box-shadow:var(--shadow-card);
+  }
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start;}
+  .swipe-hint{display:none;}
+  @media (max-width:760px){
+    .swipe-hint{
+      display:block; font-size:.76rem; color:var(--ink-invert-soft);
+      margin-bottom:10px; text-align:center;
+    }
+    .grid-2{
+      display:flex; grid-template-columns:unset; overflow-x:auto; gap:16px;
+      padding-bottom:10px; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory;
+    }
+    .grid-2 > .card-surface{ flex:0 0 88%; scroll-snap-align:center; }
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:none; border-radius:9px; padding:11px 18px; font-weight:700; font-size:.9rem;
+    transition:filter .15s, transform .1s;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-brass{background:var(--brass); color:#fff;}
+  .btn-brass:hover{filter:brightness(1.08);}
+  .btn-ghost{background:transparent; color:var(--ink-invert); border:1px solid var(--line);}
+  .btn-ghost:hover{background:var(--bg-alt-2);}
+  .btn-danger{background:var(--danger); color:#fff;}
+  .btn-danger:hover{filter:brightness(1.1);}
+  .btn-block{width:100%;}
+  .btn[disabled]{opacity:.45; cursor:not-allowed;}
+
+  label.field-label{display:block; font-size:.82rem; font-weight:600; color:var(--ink-invert-soft); margin-bottom:6px;}
+  input[type=text], input[type=file], textarea{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink-invert);
+    border-radius:8px; padding:10px 12px; font-family:inherit; font-size:.92rem;
+  }
+  textarea{resize:vertical; min-height:96px;}
+  input[type=text]:focus, textarea:focus{border-color:var(--brass);}
+
+  /* ---------- review screen ---------- */
+  .review-stage{display:flex; flex-direction:column; align-items:center; gap:18px; width:100%;}
+  .queue-meta{font-family:var(--font-mono); font-size:.82rem; color:var(--ink-invert-soft);}
+  .flashcard{
+    width:100%; max-width:560px; height:260px; min-height:220px; max-height:460px;
+    perspective:1400px; transition:height .2s ease;
+  }
+  .flip-inner{
+    position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d; cursor:pointer;
+  }
+  .flashcard.flipped .flip-inner{transform:rotateY(180deg);}
+  .face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:14px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:46px 26px 34px; box-shadow:var(--shadow-card);
+    overflow-y:auto;
+  }
+  .face.front{background:var(--paper); color:var(--ink);}
+  .face.back{background:var(--face-back-bg); color:var(--face-back-ink); transform:rotateY(180deg);}
+  .face .box-chip{
+    position:absolute; top:14px; inset-inline-start:14px; inset-inline-end:14px;
+    font-family:var(--font-display); font-size:.68rem; font-weight:700;
+    padding:3px 10px; border-radius:999px; color:#fff;
+    max-width:calc(100% - 28px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    width:fit-content;
+  }
+  .face .hint{position:absolute; bottom:12px; font-size:.72rem; opacity:.55;}
+  .face-body{display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;}
+  .face-attach-img-wrap{position:relative; display:inline-block; max-width:100%;}
+  .face-attach-img{max-width:100%; max-height:140px; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.18); cursor:zoom-in; display:block;}
+  .zoom-badge{
+    position:absolute; bottom:6px; inset-inline-end:6px; background:rgba(0,0,0,.55); color:#fff;
+    font-size:.68rem; padding:2px 7px; border-radius:999px; pointer-events:none;
+  }
+  .face-attach-pdf{
+    display:inline-flex; align-items:center; gap:6px; background:rgba(0,0,0,.08); border:1px solid rgba(0,0,0,.15);
+    color:inherit; border-radius:8px; padding:7px 14px; font-family:inherit; font-size:.82rem; font-weight:700;
+  }
+  .face-attach-pdf:hover{background:rgba(0,0,0,.14);}
+  .face .content{
+    font-weight:700; width:100%; max-width:460px; word-break:break-word; overflow-wrap:anywhere;
+    white-space:pre-wrap; margin:0 auto;
+  }
+  .face .content.sz-1{font-size:1.3rem; line-height:1.55;}
+  .face .content.sz-2{font-size:1.1rem; line-height:1.55;}
+  .face .content.sz-3{font-size:.96rem; line-height:1.55;}
+  .face .content.sz-4{font-size:.86rem; line-height:1.5;}
+  .face .content.sz-5{font-size:.78rem; line-height:1.5; text-align:right;}
+  .review-actions{display:flex; gap:12px; width:100%; max-width:560px;}
+  .review-actions .btn{flex:1; padding:14px;}
+  .empty-state{
+    text-align:center; padding:50px 20px; color:var(--ink-invert-soft);
+  }
+  .empty-state .big{font-size:2rem; margin-bottom:6px;}
+
+  /* ---------- manage tab ---------- */
+  .card-list{margin-top:20px; display:flex; flex-direction:column; gap:8px; max-height:420px; overflow:auto; padding-inline-end:4px;}
+  .card-row{
+    display:flex; align-items:center; gap:10px; background:var(--bg); border:1px solid var(--line);
+    border-radius:9px; padding:10px 12px;
+  }
+  .card-row .box-dot{width:10px;height:10px;border-radius:50%; flex:none;}
+  .card-row .txt{flex:1; min-width:0;}
+  .card-row .txt .q{font-size:.88rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .card-row .txt .a{font-size:.78rem; color:var(--ink-invert-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .card-row .due{font-family:var(--font-mono); font-size:.72rem; color:var(--ink-invert-soft); flex:none;}
+  .icon-btn{background:transparent; border:none; color:var(--ink-invert-soft); padding:6px; border-radius:6px; flex:none;}
+  .icon-btn:hover{background:var(--bg-alt-2); color:var(--danger);}
+
+  .divider-text{
+    display:flex; align-items:center; gap:10px; margin:22px 0; color:var(--ink-invert-soft); font-size:.78rem;
+  }
+  .divider-text::before, .divider-text::after{content:""; flex:1; height:1px; background:var(--line);}
+
+  .course-bar{
+    display:flex; align-items:center; gap:10px; margin-bottom:20px; flex-wrap:wrap;
+  }
+  .course-bar select{
+    background:var(--bg-alt); border:1px solid var(--line); color:var(--ink-invert);
+    border-radius:8px; padding:8px 12px; font-family:inherit; font-size:.85rem; min-width:200px;
+  }
+  .course-chip{
+    font-size:.7rem; font-weight:700; padding:2px 8px; border-radius:999px;
+    background:var(--bg-alt-2); color:var(--brass-soft); border:1px solid var(--line); flex:none;
+  }
+  .format-hint{
+    font-size:.78rem; color:var(--ink-invert-soft); background:var(--bg); border:1px dashed var(--line);
+    border-radius:8px; padding:10px 12px; margin-top:8px; font-family:var(--font-mono); line-height:1.9;
+  }
+  .attach-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .attach-row input[type=file]{flex:1 1 190px; min-width:0; font-size:.8rem;}
+  .attach-row select{
+    background:var(--bg); border:1px solid var(--line); color:var(--ink-invert);
+    border-radius:8px; padding:9px 10px; font-family:inherit; font-size:.8rem; flex:none;
+  }
+  .attach-preview-row{
+    display:flex; align-items:center; gap:10px; margin-top:10px; background:var(--bg);
+    border:1px solid var(--line); border-radius:8px; padding:8px 10px;
+  }
+  .attach-preview-row img{width:44px; height:44px; object-fit:cover; border-radius:6px; flex:none;}
+  .attach-preview-row .attach-file-chip{font-size:.82rem; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .attach-chip{font-size:.85rem; flex:none;}
+
+  /* ---------- stats ---------- */
+  .stat-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px;}
+  @media (max-width:600px){.stat-cards{grid-template-columns:1fr 1fr;}}
+  .stat-card{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:16px;}
+  .stat-card .n{font-family:var(--font-mono); font-size:1.7rem; font-weight:700;}
+  .stat-card .l{font-size:.78rem; color:var(--ink-invert-soft);}
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .bar-row .lbl{width:110px; flex:none; font-size:.82rem; color:var(--ink-invert-soft);}
+  .bar-track{flex:1; height:14px; background:var(--bg); border-radius:999px; overflow:hidden; border:1px solid var(--line);}
+  .bar-fill{height:100%; border-radius:999px; transition:width .4s ease;}
+  .bar-row .n{width:34px; text-align:end; flex:none; font-family:var(--font-mono); font-size:.8rem;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:24px;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid h3{font-size:1rem; margin:0 0 8px;}
+  .about-grid p{color:var(--ink-invert-soft); font-size:.9rem; margin:0 0 14px;}
+  .interval-table{width:100%; border-collapse:collapse; font-size:.85rem;}
+  .interval-table th, .interval-table td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:right;}
+  .interval-table th{color:var(--ink-invert-soft); font-weight:600; font-size:.76rem;}
+  .interval-table td:first-child{font-weight:700;}
+
+  footer.foot{text-align:center; margin-top:50px; color:var(--ink-invert-soft); font-size:.78rem;}
+  footer.foot .credits{margin-top:8px; font-size:.74rem; opacity:.8; line-height:1.8;}
+
+  .toast{
+    position:fixed; bottom:22px; inset-inline-start:50%; transform:translateX(50%);
+    background:var(--brass); color:#fff; padding:11px 20px; border-radius:999px;
+    font-size:.85rem; font-weight:700; box-shadow:var(--shadow-card); z-index:50;
+    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+  }
+  html[dir="rtl"] .toast{transform:translateX(50%);}
+  .toast.show{opacity:1;}
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(8,12,14,.92); z-index:300;
+    display:none; align-items:center; justify-content:center; padding:26px;
+  }
+  .lightbox.show{display:flex;}
+  .lightbox img{max-width:100%; max-height:100%; border-radius:10px; touch-action:pinch-zoom; box-shadow:0 12px 30px rgba(0,0,0,.5);}
+  .lightbox-close{
+    position:absolute; top:18px; inset-inline-end:18px; background:rgba(255,255,255,.15);
+    color:#fff; border:none; width:38px; height:38px; border-radius:50%; font-size:1.05rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox-close:hover{background:rgba(255,255,255,.28);}
+
+  /* ---------- mobile-tuned layout ---------- */
+  @supports (padding: max(0px)){
+    body{padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);}
+  }
+  @media (max-width:480px){
+    .wrap{padding:16px 14px 60px;}
+    header.top{padding-bottom:14px; margin-bottom:16px; gap:10px;}
+    .brand{gap:10px;}
+    .brand-mark{width:46px; height:46px; padding:5px; border-radius:9px;}
+    .brand-mark svg{width:24px; height:24px;}
+    .brand h1{font-size:1.08rem; margin-bottom:1px;}
+    .brand .uni-name{font-size:.72rem;}
+    .brand p{font-size:.74rem;}
+    .festival-tag{font-size:.62rem; padding:4px 8px;}
+    #btnInstallApp{font-size:.72rem !important; padding:7px 10px !important;}
+
+    nav.tabs{gap:4px; padding:4px; margin-bottom:18px;}
+    nav.tabs button{flex:1 1 46%; min-width:0; padding:9px 4px; font-size:.76rem;}
+
+    h2.section-title{font-size:1rem;}
+    p.section-sub{font-size:.8rem; margin-bottom:14px;}
+
+    .cabinet{padding:10px; margin-bottom:18px;}
+    .drawer{padding:9px 10px; gap:9px; margin-bottom:6px;}
+    .drawer .handle{width:26px; height:26px;}
+    .drawer .tab{font-size:.66rem; padding:2px 6px;}
+    .drawer .label b{font-size:.82rem;}
+    .drawer .label span{font-size:.66rem;}
+    .drawer .count{font-size:1.05rem; min-width:26px;}
+
+    .card-surface{padding:14px;}
+
+    .flashcard{max-width:100%;}
+    .face{padding:38px 14px 28px;}
+    .face .content.sz-1{font-size:1.12rem;}
+    .face .content.sz-2{font-size:.98rem;}
+    .face .content.sz-3{font-size:.9rem;}
+    .face .content.sz-4{font-size:.82rem;}
+    .face .content.sz-5{font-size:.72rem;}
+    .review-actions{gap:8px;}
+    .review-actions .btn{padding:12px 8px; font-size:.82rem;}
+
+    .stat-cards{gap:8px;}
+    .stat-card{padding:11px;}
+    .stat-card .n{font-size:1.3rem;}
+    .stat-card .l{font-size:.7rem;}
+    .bar-row .lbl{width:74px; font-size:.72rem;}
+    .bar-track{height:11px;}
+
+    .course-bar{gap:8px; margin-bottom:16px;}
+    .course-bar select{min-width:0; flex:1;}
+
+    .interval-table{font-size:.76rem;}
+    .interval-table th, .interval-table td{padding:6px 7px;}
+
+    .btn{font-size:.85rem; padding:10px 14px;}
+    footer.foot{margin-top:36px; font-size:.72rem;}
+    footer.foot .credits{font-size:.68rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark">
+        <img src="logo.png" alt="آرم دانشگاه فرهنگیان" id="uniLogo"
+             onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex'; document.getElementById('logoNote').classList.add('show');">
+        <svg id="logoFallback" style="display:none" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3 2 8l10 5 8-4v6" stroke="#20180a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M6 10.5V15c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5" stroke="#20180a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <span class="uni-name">دانشگاه فرهنگیان</span>
+        <h1>جعبه لایتنر تربیت‌معلم</h1>
+        <p>مرور دروسی مثل روانشناسی تربیتی — به روش تکرار فاصله‌دار</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+      <span class="festival-tag">پروژهٔ جشنوارهٔ نوآوری آموزشی</span>
+      <button class="btn btn-brass" id="btnInstallApp" style="display:none; padding:8px 14px; font-size:.8rem;">📲 نصب روی گوشی</button>
+    </div>
+  </header>
+  <div class="logo-missing-note" id="logoNote">
+    آرم رسمی دانشگاه فرهنگیان پیدا نشد. فایل PNG آرم را با نام <b>logo.png</b> کنار <b>index.html</b> قرار بده تا اینجا نمایش داده شود (توضیح کامل در README).
+  </div>
+  <div class="logo-missing-note" id="iosInstallNote" style="display:none;">
+    برای نصب روی آیفون: از دکمهٔ اشتراک‌گذاری Safari (🔗) بزن، سپس «Add to Home Screen» را انتخاب کن.
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="review">مرور امروز</button>
+    <button class="tab-btn" data-tab="manage">مدیریت کارت‌ها</button>
+    <button class="tab-btn" data-tab="stats">آمار پیشرفت</button>
+    <button class="tab-btn" data-tab="about">روش لایتنر چیست؟</button>
+  </nav>
+
+  <div class="course-bar">
+    <label class="field-label" for="courseFilter" style="margin:0;">درس:</label>
+    <select id="courseFilter"></select>
+  </div>
+
+  <!-- ================= REVIEW ================= -->
+  <section class="panel active" id="panel-review">
+    <div class="cabinet" id="cabinet"></div>
+
+    <div class="card-surface">
+      <div class="review-stage">
+        <div class="queue-meta" id="queueMeta"></div>
+        <div id="reviewArea"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MANAGE ================= -->
+  <section class="panel" id="panel-manage">
+    <div class="swipe-hint">برای دیدن «فهرست کارت‌ها» می‌توانی این بخش را به چپ بکشی ⟵</div>
+    <div class="grid-2">
+      <div class="card-surface" id="addCardPanel">
+        <h2 class="section-title" id="addCardTitle">افزودن کارت تکی</h2>
+        <p class="section-sub" id="addCardSub">یک سؤال و پاسخ را دستی وارد کن.</p>
+        <label class="field-label" for="inpFront">سؤال / روی کارت</label>
+        <input type="text" id="inpFront" placeholder="مثلاً: پایتخت فرانسه؟">
+        <div style="height:12px"></div>
+        <label class="field-label" for="inpBack">پاسخ / پشت کارت</label>
+        <input type="text" id="inpBack" placeholder="مثلاً: پاریس">
+        <div style="height:12px"></div>
+        <label class="field-label" for="inpCourse">درس</label>
+        <input type="text" id="inpCourse" list="courseSuggestions" placeholder="مثلاً: روانشناسی تربیتی">
+        <datalist id="courseSuggestions">
+          <option value="روانشناسی تربیتی">
+          <option value="اصول و فلسفهٔ تعلیم و تربیت">
+          <option value="روش‌ها و فنون تدریس">
+          <option value="سنجش و اندازه‌گیری">
+          <option value="مهارت‌های حرفه‌ای معلمی">
+          <option value="برنامه‌ریزی درسی">
+        </datalist>
+        <div style="height:12px"></div>
+        <label class="field-label" for="inpAttachment">پیوست (اختیاری): عکس یا PDF</label>
+        <div class="attach-row">
+          <input type="file" id="inpAttachment" accept="image/*,.pdf">
+          <select id="inpAttachSide">
+            <option value="front">پیوست روی سؤال</option>
+            <option value="back">پیوست پشت پاسخ</option>
+          </select>
+        </div>
+        <div id="attachPreview"></div>
+        <div class="format-hint">عکس‌ها خودکار فشرده می‌شوند. حجم فایل PDF حداکثر ۳ مگابایت. (پیوست فقط برای افزودن تکی است، نه فایل گروهی/CSV)</div>
+        <div style="height:14px"></div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-brass btn-block" id="btnAddCard">افزودن به جعبهٔ ۱</button>
+          <button class="btn btn-ghost" id="btnCancelEdit" style="display:none; flex:none;">انصراف</button>
+        </div>
+
+        <div class="divider-text">یا وارد کردن گروهی</div>
+
+        <label class="field-label" for="bulkText">چند کارت با هم (هر خط یک کارت)</label>
+        <textarea id="bulkText" placeholder="سؤال,پاسخ,درس&#10;سؤال,پاسخ,درس"></textarea>
+        <div class="format-hint">هر خط: «سؤال , پاسخ , درس» (درس اختیاری است؛ اگر ننویسی، درسِ انتخاب‌شده در بالای صفحه استفاده می‌شود) — یا با بارگذاری فایل CSV/TXT پایین همین‌طور.</div>
+        <div style="height:10px"></div>
+        <button class="btn btn-ghost btn-block" id="btnBulkAdd">افزودن همهٔ خط‌ها</button>
+
+        <div style="height:16px"></div>
+        <label class="field-label" for="fileInput">یا بارگذاری فایل CSV / TXT</label>
+        <input type="file" id="fileInput" accept=".csv,.txt">
+      </div>
+
+      <div class="card-surface">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title">همهٔ کارت‌ها</h2>
+            <p class="section-sub" style="margin-bottom:0;" id="totalCardsLabel"></p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-ghost" id="btnExport">خروجی JSON</button>
+            <button class="btn btn-danger" id="btnClearAll">پاک‌کردن همه</button>
+          </div>
+        </div>
+        <div class="card-list" id="cardList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="panel" id="panel-stats">
+    <div class="card-surface">
+      <h2 class="section-title">آمار پیشرفت</h2>
+      <p class="section-sub">وضعیت فعلی جعبه‌ها و پیشرفت یادگیری.</p>
+      <div class="stat-cards" id="statCards"></div>
+      <div id="boxBars"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="panel" id="panel-about">
+    <div class="card-surface">
+      <h2 class="section-title">روش لایتنر چیست؟</h2>
+      <p class="section-sub">مبنای علمی این ابزار برای ارائه در جشنواره.</p>
+      <div class="about-grid">
+        <div>
+          <h3>ایدهٔ اصلی</h3>
+          <p>جعبهٔ لایتنر یک تکنیک یادگیری بر پایهٔ «تکرار فاصله‌دار» (Spaced Repetition) است که توسط سباستین لایتنر در دههٔ ۱۹۷۰ معرفی شد. در روش اصلی، کارت‌های حافظه در چند محفظهٔ فیزیکی جای می‌گیرند و بسته به میزان تسلط یادگیرنده، بین محفظه‌ها جابه‌جا می‌شوند.</p>
+          <h3>قانون حرکت کارت‌ها</h3>
+          <p>هر کارت با یک سؤال و یک پاسخ در جعبهٔ ۱ شروع می‌شود. اگر یادگیرنده پاسخ را درست بداند، کارت به جعبهٔ بعدی می‌رود و فاصلهٔ مرور بعدی آن بیشتر می‌شود. اگر پاسخ اشتباه باشد، کارت دوباره به جعبهٔ ۱ برمی‌گردد تا زودتر مرور شود.</p>
+          <h3>چرا مؤثر است؟</h3>
+          <p>مغز مطالبی را که در آستانهٔ فراموشی هستند بهتر تثبیت می‌کند. با افزایش تدریجی فاصلهٔ مرور، زمان کمتری صرف مطالبی می‌شود که خوب بلدیم و زمان بیشتری صرف مطالبی می‌شود که هنوز ضعیف هستیم؛ همین موضوع یادگیری را کارآمدتر می‌کند.</p>
+        </div>
+        <div>
+          <h3>فاصلهٔ مرور در این نسخهٔ دیجیتال</h3>
+          <div class="table-scroll"><table class="interval-table">
+            <thead><tr><th>جعبه</th><th>فاصلهٔ مرور بعدی</th><th>معنی</th></tr></thead>
+            <tbody>
+              <tr><td>جعبهٔ ۱</td><td>هر روز</td><td>تازه یا ضعیف</td></tr>
+              <tr><td>جعبهٔ ۲</td><td>هر ۲ روز</td><td>در حال یادگیری</td></tr>
+              <tr><td>جعبهٔ ۳</td><td>هر ۴ روز</td><td>نسبتاً مسلط</td></tr>
+              <tr><td>جعبهٔ ۴</td><td>هر ۸ روز</td><td>مسلط</td></tr>
+              <tr><td>جعبهٔ ۵</td><td>هر ۱۶ روز</td><td>تثبیت‌شده</td></tr>
+            </tbody>
+          </table></div>
+          <div style="height:14px"></div>
+          <h3>نحوهٔ استفاده</h3>
+          <p>۱) از تب «مدیریت کارت‌ها» محتوای درسی را دستی یا با فایل CSV اضافه کن.<br>
+          ۲) هر روز به تب «مرور امروز» سر بزن و فقط کارت‌های سررسیده را مرور کن.<br>
+          ۳) پیشرفت را از تب «آمار» دنبال کن. تمام داده‌ها فقط روی همین مرورگر ذخیره می‌شود.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    جعبهٔ لایتنر دیجیتال — تمام داده‌ها به‌صورت محلی در مرورگر شما ذخیره می‌شود، بدون سرور.
+    <div class="credits">تهیه‌کننده: دکتر جواد جهان (عضو هیئت علمی دانشگاه فرهنگیان ایلام) و محسن رحیم‌بیگی (دانشجوی دکترای برنامه‌ریزی درسی دانشگاه علوم و تحقیقات و مدرس مدعو دانشگاه ایلام)</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="lightbox" id="lightbox">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="بستن">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORAGE_KEY = "leitner-box-cards-v1";
+  var BOX_INTERVALS = {1:1, 2:2, 3:4, 4:8, 5:16};
+  var BOX_COLORS = {1:"var(--box1)",2:"var(--box2)",3:"var(--box3)",4:"var(--box4)",5:"var(--box5)"};
+  var BOX_NAMES = {1:"جعبهٔ ۱ — روزانه",2:"جعبهٔ ۲ — هر ۲ روز",3:"جعبهٔ ۳ — هر ۴ روز",4:"جعبهٔ ۴ — هر ۸ روز",5:"جعبهٔ ۵ — تثبیت‌شده"};
+
+  var cards = [];
+  var queue = [];
+  var queueIndex = 0;
+  var currentCourse = "همه";
+  var DEFAULT_COURSE = "روانشناسی تربیتی";
+
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function addDays(dateStr, days){
+    var d = new Date(dateStr+"T00:00:00");
+    d.setDate(d.getDate()+days);
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function uid(){ return "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(cards)); return true; }
+    catch(e){
+      console.error("ذخیره‌سازی ناموفق بود", e);
+      toast("⚠️ حافظهٔ مرورگر پر شده — عکس کوچک‌تر امتحان کن یا کارت‌های قدیمی را حذف کن");
+      return false;
+    }
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        cards = JSON.parse(raw);
+        cards.forEach(function(c){ if(!c.course) c.course = "عمومی"; });
+        return;
+      }
+    }catch(e){ console.error(e); }
+    cards = sampleDeck();
+    save();
+  }
+  function sampleDeck(){
+    var t = todayStr();
+    var rt = "روانشناسی تربیتی";
+    return [
+      {id:uid(), front:"نظریهٔ رفتارگرایی یادگیری را چه کسی مطرح کرد؟", back:"واتسون و اسکینر (تقویت و شرطی‌سازی)", course:rt, box:1, due:t},
+      {id:uid(), front:"در نظریهٔ رشد شناختی پیاژه، کودک ۷ تا ۱۱ سال در چه مرحله‌ای است؟", back:"مرحلهٔ عملیات عینی", course:rt, box:1, due:t},
+      {id:uid(), front:"یادگیری اجتماعی از طریق مشاهده و الگوبرداری، نظریهٔ کیست؟", back:"آلبرت بندورا (یادگیری اجتماعی)", course:rt, box:2, due:t},
+      {id:uid(), front:"منطقهٔ تقریبی رشد (ZPD) را چه کسی معرفی کرد؟", back:"لِف ویگوتسکی", course:rt, box:1, due:t},
+      {id:uid(), front:"سلسله‌مراتب نیازهای مازلو از پایین به بالا با چه نیازی شروع می‌شود؟", back:"نیازهای فیزیولوژیک", course:rt, box:1, due:t},
+      {id:uid(), front:"تقویت مثبت یعنی چه؟", back:"افزودن یک محرک خوشایند برای افزایش احتمال تکرار رفتار", course:rt, box:1, due:t},
+      {id:uid(), front:"فرق حافظهٔ کوتاه‌مدت و بلندمدت در چیست؟", back:"ظرفیت و مدت نگهداری اطلاعات؛ کوتاه‌مدت محدود و گذرا، بلندمدت پایدار و تقریباً نامحدود", course:rt, box:1, due:t},
+      {id:uid(), front:"انگیزش درونی یعنی چه؟", back:"انجام رفتار به‌خاطر رضایت و علاقهٔ شخصی، نه پاداش بیرونی", course:rt, box:2, due:t}
+    ];
+  }
+
+  function getCourses(){
+    var set = {};
+    cards.forEach(function(c){ set[c.course||"عمومی"]=true; });
+    return Object.keys(set).sort();
+  }
+  function populateCourseFilter(){
+    var sel = document.getElementById("courseFilter");
+    var courses = getCourses();
+    var prev = currentCourse;
+    var html = '<option value="همه">همهٔ دروس</option>';
+    courses.forEach(function(c){ html += '<option value="'+escapeHtml(c)+'">'+escapeHtml(c)+'</option>'; });
+    sel.innerHTML = html;
+    currentCourse = courses.indexOf(prev)>-1 ? prev : "همه";
+    sel.value = currentCourse;
+  }
+  function filteredCards(){
+    if(currentCourse==="همه") return cards;
+    return cards.filter(function(c){ return (c.course||"عمومی")===currentCourse; });
+  }
+
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._h);
+    toast._h = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+  }
+
+  document.getElementById("courseFilter").addEventListener("change", function(e){
+    currentCourse = e.target.value;
+    renderCabinet(); renderReview(); renderManage(); renderStats();
+  });
+
+  /* ---------------- tabs ---------------- */
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  tabBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      tabBtns.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+      document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
+      if(btn.dataset.tab === "stats") renderStats();
+      if(btn.dataset.tab === "manage") renderManage();
+      if(btn.dataset.tab === "review") renderReview();
+    });
+  });
+
+  /* ---------------- cabinet (drawers) ---------------- */
+  function renderCabinet(){
+    var t = todayStr();
+    var html = "";
+    var pool = filteredCards();
+    for(var b=1;b<=5;b++){
+      var inBox = pool.filter(function(c){ return c.box===b; });
+      var dueCount = inBox.filter(function(c){ return c.due<=t; }).length;
+      html += '<div class="drawer">'
+        + '<div class="handle"></div>'
+        + '<div class="tab" style="background:'+BOX_COLORS[b]+'">جعبه '+b+'</div>'
+        + '<div class="label"><b>'+BOX_NAMES[b]+'</b><span>'+inBox.length+' کارت'+(dueCount>0?(' · '+dueCount+' سررسیده امروز'):'')+'</span></div>'
+        + '<div class="count" style="color:'+BOX_COLORS[b]+'">'+inBox.length+'</div>'
+        + '</div>';
+    }
+    document.getElementById("cabinet").innerHTML = html;
+  }
+
+  /* ---------------- review ---------------- */
+  function buildQueue(){
+    var t = todayStr();
+    queue = filteredCards().filter(function(c){ return c.due<=t; })
+                 .sort(function(a,b){ return a.box-b.box; });
+    queueIndex = 0;
+  }
+  function renderReview(){
+    renderCabinet();
+    buildQueue();
+    var meta = document.getElementById("queueMeta");
+    var area = document.getElementById("reviewArea");
+    var pool = filteredCards();
+    if(pool.length===0){
+      meta.textContent = "";
+      area.innerHTML = '<div class="empty-state"><div class="big">📇</div>هنوز کارتی برای این درس اضافه نشده.<br>از تب «مدیریت کارت‌ها» چند کارت اضافه کن.</div>';
+      return;
+    }
+    if(queue.length===0){
+      meta.textContent = "";
+      var next = pool.slice().sort(function(a,b){ return a.due<b.due?-1:1; })[0];
+      area.innerHTML = '<div class="empty-state"><div class="big">✅</div>برای امروز چیزی برای مرور نداری.<br>مرور بعدی: '+(next?next.due:"—")+'</div>';
+      return;
+    }
+    meta.textContent = "کارت "+(queueIndex+1)+" از "+queue.length+" — امروز";
+    showCard(queue[queueIndex]);
+  }
+  function sizeClassFor(text){
+    var len = String(text||"").length;
+    if(len<=40) return "sz-1";
+    if(len<=90) return "sz-2";
+    if(len<=160) return "sz-3";
+    if(len<=260) return "sz-4";
+    return "sz-5";
+  }
+  function attachmentBlockHtml(card, side){
+    if(!card.attachment || card.attachment.side!==side) return "";
+    if(card.attachment.type==="image"){
+      return '<div class="face-attach-img-wrap"><img class="face-attach-img" src="'+card.attachment.dataUrl+'" alt=""><span class="zoom-badge">🔍 بزرگ‌نمایی</span></div>';
+    }
+    return '<button type="button" class="face-attach-pdf" data-role="open-pdf">📄 مشاهدهٔ '+escapeHtml(card.attachment.name||"PDF")+'</button>';
+  }
+  function showCard(card){
+    var area = document.getElementById("reviewArea");
+    var frontCls = sizeClassFor(card.front);
+    var backCls = sizeClassFor(card.back);
+    area.innerHTML =
+      '<div class="flashcard" id="flashcard" style="height:240px">'
+        + '<div class="flip-inner">'
+          + '<div class="face front"><div class="box-chip" style="background:'+BOX_COLORS[card.box]+'">جعبه '+card.box+' · '+escapeHtml(card.course||"عمومی")+'</div><div class="face-body">'+attachmentBlockHtml(card,"front")+'<div class="content '+frontCls+'">'+escapeHtml(card.front)+'</div></div><div class="hint">برای دیدن پاسخ لمس کن</div></div>'
+          + '<div class="face back"><div class="box-chip" style="background:'+BOX_COLORS[card.box]+'">جعبه '+card.box+' · '+escapeHtml(card.course||"عمومی")+'</div><div class="face-body">'+attachmentBlockHtml(card,"back")+'<div class="content '+backCls+'">'+escapeHtml(card.back)+'</div></div><div class="hint">پاسخ</div></div>'
+        + '</div>'
+      + '</div>'
+      + '<div style="height:18px"></div>'
+      + '<div class="review-actions">'
+        + '<button class="btn btn-danger" id="btnWrong">بلد نبودم</button>'
+        + '<button class="btn btn-brass" id="btnRight">بلد بودم</button>'
+      + '</div>';
+    var fc = document.getElementById("flashcard");
+
+    // اندازهٔ واقعی کارت را از روی محتوای هر دو رو اندازه‌گیری می‌کنیم تا کارت دقیقاً متناسب با متن/عکس شود
+    function fitCardHeight(){
+      var frontBody = fc.querySelector(".face.front .face-body");
+      var backBody = fc.querySelector(".face.back .face-body");
+      var frontH = frontBody ? frontBody.scrollHeight : 0;
+      var backH = backBody ? backBody.scrollHeight : 0;
+      var VPAD = 90; // متناسب با padding بالا/پایین .face
+      var desired = Math.max(frontH, backH) + VPAD;
+      desired = Math.max(210, Math.min(520, desired));
+      fc.style.height = desired + "px";
+    }
+    fitCardHeight();
+
+    // اگر عکسی داخل کارت باشد، بعد از لود کامل عکس دوباره اندازه را دقیق تنظیم می‌کنیم
+    var imgsInCard = fc.querySelectorAll(".face-attach-img");
+    imgsInCard.forEach(function(img){
+      if(!img.complete){ img.addEventListener("load", fitCardHeight); }
+    });
+    // وقتی فونت فارسی دیرتر لود شود ارتفاع واقعی متن هم ممکن است تغییر کند
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitCardHeight); }
+
+    fc.addEventListener("click", function(){ fc.classList.toggle("flipped"); });
+    document.getElementById("btnRight").addEventListener("click", function(e){ e.stopPropagation(); grade(card, true); });
+    document.getElementById("btnWrong").addEventListener("click", function(e){ e.stopPropagation(); grade(card, false); });
+    var pdfBtns = area.querySelectorAll('[data-role="open-pdf"]');
+    pdfBtns.forEach(function(btn){
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        if(card.attachment) openAttachmentFile(card.attachment);
+      });
+    });
+    imgsInCard.forEach(function(img){
+      img.addEventListener("click", function(e){
+        e.stopPropagation();
+        openLightbox(img.src);
+      });
+    });
+  }
+  function openLightbox(src){
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightbox").classList.add("show");
+  }
+  function closeLightbox(){
+    document.getElementById("lightbox").classList.remove("show");
+    document.getElementById("lightboxImg").src = "";
+  }
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox").addEventListener("click", function(e){
+    if(e.target.id==="lightbox") closeLightbox();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape") closeLightbox();
+  });
+  function base64ToBlob(dataUrl){
+    var parts = dataUrl.split(",");
+    var mimeMatch = parts[0].match(/:(.*?);/);
+    var mime = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+    var binary = atob(parts[1]);
+    var bytes = new Uint8Array(binary.length);
+    for(var i=0;i<binary.length;i++){ bytes[i] = binary.charCodeAt(i); }
+    return new Blob([bytes], {type:mime});
+  }
+  function openAttachmentFile(att){
+    try{
+      var blob = base64ToBlob(att.dataUrl);
+      var url = URL.createObjectURL(blob);
+      window.open(url, "_blank");
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    }catch(e){
+      window.open(att.dataUrl, "_blank");
+    }
+  }
+  function grade(card, correct){
+    var t = todayStr();
+    if(correct){
+      card.box = Math.min(5, card.box+1);
+    } else {
+      card.box = 1;
+    }
+    card.due = addDays(t, BOX_INTERVALS[card.box]);
+    save();
+    queueIndex++;
+    if(queueIndex < queue.length){
+      document.getElementById("queueMeta").textContent = "کارت "+(queueIndex+1)+" از "+queue.length+" — امروز";
+      showCard(queue[queueIndex]);
+    } else {
+      renderReview();
+      toast("مرور امروز تمام شد 🎉");
+    }
+    renderCabinet();
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ---------------- manage ---------------- */
+  function renderManage(){
+    var pool = filteredCards();
+    document.getElementById("totalCardsLabel").textContent = pool.length+" کارت"+(currentCourse!=="همه" ? (" در «"+currentCourse+"»") : " در مجموع");
+    var t = todayStr();
+    var sorted = pool.slice().sort(function(a,b){ return a.due<b.due?-1:(a.due>b.due?1:0); });
+    var html = sorted.map(function(c){
+      var attIcon = c.attachment ? '<span class="attach-chip" title="'+(c.attachment.type==="image"?"دارای عکس":"دارای PDF")+'">'+(c.attachment.type==="image"?"🖼️":"📄")+'</span>' : "";
+      return '<div class="card-row" data-id="'+c.id+'">'
+        + '<span class="box-dot" style="background:'+BOX_COLORS[c.box]+'"></span>'
+        + '<div class="txt"><div class="q">'+escapeHtml(c.front)+'</div><div class="a">'+escapeHtml(c.back)+'</div></div>'
+        + attIcon
+        + '<span class="course-chip">'+escapeHtml(c.course||"عمومی")+'</span>'
+        + '<span class="due">'+(c.due<=t?'سررسید':'‌')+' '+c.due+'</span>'
+        + '<button class="icon-btn" data-edit="'+c.id+'" aria-label="ویرایش کارت">✎</button>'
+        + '<button class="icon-btn" data-del="'+c.id+'" aria-label="حذف کارت">✕</button>'
+        + '</div>';
+    }).join("");
+    document.getElementById("cardList").innerHTML = html || '<div class="empty-state" style="padding:24px;">کارتی وجود ندارد.</div>';
+    document.querySelectorAll("[data-del]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        cards = cards.filter(function(c){ return c.id!==btn.dataset.del; });
+        if(editingCardId===btn.dataset.del) cancelEdit();
+        save(); populateCourseFilter(); renderManage(); renderCabinet();
+        toast("کارت حذف شد");
+      });
+    });
+    document.querySelectorAll("[data-edit]").forEach(function(btn){
+      btn.addEventListener("click", function(){ startEditCard(btn.dataset.edit); });
+    });
+  }
+
+  var editingCardId = null;
+
+  function startEditCard(id){
+    var card = cards.filter(function(c){ return c.id===id; })[0];
+    if(!card) return;
+    editingCardId = id;
+    document.getElementById("inpFront").value = card.front;
+    document.getElementById("inpBack").value = card.back;
+    document.getElementById("inpCourse").value = card.course||"";
+    if(card.attachment){
+      pendingAttachment = {type:card.attachment.type, dataUrl:card.attachment.dataUrl, name:card.attachment.name};
+      document.getElementById("inpAttachSide").value = card.attachment.side||"front";
+    } else {
+      pendingAttachment = null;
+    }
+    document.getElementById("inpAttachment").value = "";
+    renderAttachPreview();
+    document.getElementById("addCardTitle").textContent = "ویرایش کارت";
+    document.getElementById("addCardSub").textContent = "تغییرات را بده و ذخیره کن.";
+    document.getElementById("btnAddCard").textContent = "ذخیرهٔ تغییرات";
+    document.getElementById("btnCancelEdit").style.display = "inline-flex";
+    var panel = document.getElementById("addCardPanel");
+    panel.scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+  }
+  function cancelEdit(){
+    editingCardId = null;
+    document.getElementById("inpFront").value = "";
+    document.getElementById("inpBack").value = "";
+    document.getElementById("inpCourse").value = "";
+    pendingAttachment = null;
+    document.getElementById("inpAttachment").value = "";
+    renderAttachPreview();
+    document.getElementById("addCardTitle").textContent = "افزودن کارت تکی";
+    document.getElementById("addCardSub").textContent = "یک سؤال و پاسخ را دستی وارد کن.";
+    document.getElementById("btnAddCard").textContent = "افزودن به جعبهٔ ۱";
+    document.getElementById("btnCancelEdit").style.display = "none";
+  }
+  document.getElementById("btnCancelEdit").addEventListener("click", cancelEdit);
+
+  function addCard(front, back, course, attachment, attachSide){
+    front = (front||"").trim(); back = (back||"").trim();
+    course = (course||"").trim() || (currentCourse!=="همه" ? currentCourse : DEFAULT_COURSE);
+    if(!front || !back) return false;
+    var card = {id:uid(), front:front, back:back, course:course, box:1, due:todayStr()};
+    if(attachment){
+      card.attachment = {type:attachment.type, dataUrl:attachment.dataUrl, name:attachment.name, side:attachSide||"front"};
+    }
+    cards.push(card);
+    return true;
+  }
+
+  function updateCard(id, front, back, course, attachment, attachSide){
+    front = (front||"").trim(); back = (back||"").trim();
+    course = (course||"").trim() || (currentCourse!=="همه" ? currentCourse : DEFAULT_COURSE);
+    if(!front || !back) return false;
+    var card = cards.filter(function(c){ return c.id===id; })[0];
+    if(!card) return false;
+    card.front = front; card.back = back; card.course = course;
+    if(attachment){
+      card.attachment = {type:attachment.type, dataUrl:attachment.dataUrl, name:attachment.name, side:attachSide||"front"};
+    } else {
+      delete card.attachment;
+    }
+    return true;
+  }
+
+  var pendingAttachment = null;
+  function renderAttachPreview(){
+    var el = document.getElementById("attachPreview");
+    if(!pendingAttachment){ el.innerHTML=""; return; }
+    if(pendingAttachment.type==="image"){
+      el.innerHTML = '<div class="attach-preview-row"><img src="'+pendingAttachment.dataUrl+'" alt=""><span class="attach-file-chip">🖼️ '+escapeHtml(pendingAttachment.name)+'</span><button type="button" class="icon-btn" id="btnRemoveAttach">✕</button></div>';
+    } else {
+      el.innerHTML = '<div class="attach-preview-row"><span class="attach-file-chip">📄 '+escapeHtml(pendingAttachment.name)+'</span><button type="button" class="icon-btn" id="btnRemoveAttach">✕</button></div>';
+    }
+    document.getElementById("btnRemoveAttach").addEventListener("click", function(){
+      pendingAttachment = null;
+      document.getElementById("inpAttachment").value = "";
+      renderAttachPreview();
+    });
+  }
+  function readAttachment(file, callback){
+    var isPdf = file.type==="application/pdf" || /\.pdf$/i.test(file.name);
+    if(isPdf){
+      if(file.size > 3*1024*1024){ toast("فایل PDF حداکثر باید ۳ مگابایت باشد"); return; }
+      var reader = new FileReader();
+      reader.onload = function(e){ callback({type:"pdf", dataUrl:e.target.result, name:file.name}); };
+      reader.onerror = function(){ toast("خواندن فایل ناموفق بود"); };
+      reader.readAsDataURL(file);
+    } else if(file.type.indexOf("image/")===0){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var maxDim = 900;
+        var w = img.width, h = img.height;
+        var scale = Math.min(1, maxDim/Math.max(w,h));
+        var cw = Math.max(1, Math.round(w*scale)), ch = Math.max(1, Math.round(h*scale));
+        var canvas = document.createElement("canvas");
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+        URL.revokeObjectURL(url);
+        callback({type:"image", dataUrl:dataUrl, name:file.name});
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); toast("خواندن عکس ناموفق بود"); };
+      img.src = url;
+    } else {
+      toast("فقط فایل عکس یا PDF قابل قبول است");
+    }
+  }
+  document.getElementById("inpAttachment").addEventListener("change", function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    readAttachment(file, function(att){
+      pendingAttachment = att;
+      renderAttachPreview();
+    });
+  });
+
+  document.getElementById("btnAddCard").addEventListener("click", function(){
+    var f = document.getElementById("inpFront");
+    var b = document.getElementById("inpBack");
+    var c = document.getElementById("inpCourse");
+    var side = document.getElementById("inpAttachSide").value;
+    if(editingCardId){
+      if(updateCard(editingCardId, f.value, b.value, c.value, pendingAttachment, side)){
+        cancelEdit();
+        save(); populateCourseFilter(); renderManage(); renderCabinet();
+        toast("کارت ویرایش شد");
+      } else {
+        toast("سؤال و پاسخ را کامل وارد کن");
+      }
+      return;
+    }
+    if(addCard(f.value, b.value, c.value, pendingAttachment, side)){
+      f.value=""; b.value="";
+      pendingAttachment = null;
+      document.getElementById("inpAttachment").value = "";
+      renderAttachPreview();
+      save(); populateCourseFilter(); renderManage(); renderCabinet();
+      toast("کارت اضافه شد");
+    } else {
+      toast("سؤال و پاسخ را کامل وارد کن");
+    }
+  });
+
+  function parseLine(line){
+    var sep = line.indexOf(",")>-1 ? "," : (line.indexOf("\t")>-1 ? "\t" : (line.indexOf("|")>-1 ? "|" : null));
+    if(!sep) return null;
+    var parts = line.split(sep).map(function(p){ return p.trim(); });
+    return {front:parts[0]||"", back:parts[1]||"", course:parts[2]||""};
+  }
+  function bulkAdd(text){
+    var lines = text.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+    var added=0;
+    lines.forEach(function(line){
+      var parts = parseLine(line);
+      if(parts && parts.front && parts.back){
+        if(addCard(parts.front, parts.back, parts.course)) added++;
+      }
+    });
+    return added;
+  }
+
+  document.getElementById("btnBulkAdd").addEventListener("click", function(){
+    var ta = document.getElementById("bulkText");
+    var n = bulkAdd(ta.value);
+    if(n>0){
+      ta.value="";
+      save(); populateCourseFilter(); renderManage(); renderCabinet();
+      toast(n+" کارت اضافه شد");
+    } else {
+      toast("فرمت خط‌ها را بررسی کن");
+    }
+  });
+
+  document.getElementById("fileInput").addEventListener("change", function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      var n = bulkAdd(String(ev.target.result));
+      save(); populateCourseFilter(); renderManage(); renderCabinet();
+      toast(n>0 ? (n+" کارت از فایل اضافه شد") : "کارتی در فایل پیدا نشد");
+      document.getElementById("fileInput").value="";
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  document.getElementById("btnExport").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify(cards, null, 2)], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "leitner-cards.json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast("فایل خروجی دانلود شد");
+  });
+
+  document.getElementById("btnClearAll").addEventListener("click", function(){
+    var msg = currentCourse==="همه" ? "همهٔ کارت‌ها حذف شوند؟ این کار قابل بازگشت نیست." : ('همهٔ کارت‌های درس «'+currentCourse+'» حذف شوند؟ این کار قابل بازگشت نیست.');
+    if(!confirm(msg)) return;
+    if(currentCourse==="همه"){ cards = []; }
+    else { cards = cards.filter(function(c){ return (c.course||"عمومی")!==currentCourse; }); }
+    save(); populateCourseFilter(); renderManage(); renderCabinet(); renderReview();
+    toast("کارت‌ها پاک شد");
+  });
+
+  /* ---------------- stats ---------------- */
+  function renderStats(){
+    var t = todayStr();
+    var pool = filteredCards();
+    var due = pool.filter(function(c){ return c.due<=t; }).length;
+    var mastered = pool.filter(function(c){ return c.box===5; }).length;
+    document.getElementById("statCards").innerHTML =
+      '<div class="stat-card"><div class="n">'+pool.length+'</div><div class="l">'+(currentCourse==="همه"?"کل کارت‌ها":"کارت‌های این درس")+'</div></div>'
+      +'<div class="stat-card"><div class="n" style="color:var(--box1)">'+due+'</div><div class="l">سررسید امروز</div></div>'
+      +'<div class="stat-card"><div class="n" style="color:var(--box5)">'+mastered+'</div><div class="l">تثبیت‌شده (جعبهٔ ۵)</div></div>';
+
+    var max = Math.max(1, pool.length);
+    var html = "";
+    for(var b=1;b<=5;b++){
+      var n = pool.filter(function(c){ return c.box===b; }).length;
+      var pct = Math.round((n/max)*100);
+      html += '<div class="bar-row"><div class="lbl">جعبهٔ '+b+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+BOX_COLORS[b]+'"></div></div><div class="n">'+n+'</div></div>';
+    }
+    if(currentCourse==="همه"){
+      var courses = getCourses();
+      if(courses.length>1){
+        html += '<div style="height:10px"></div><div style="font-size:.8rem;color:var(--ink-invert-soft);margin-bottom:8px;">تفکیک بر اساس درس</div>';
+        courses.forEach(function(course){
+          var n = cards.filter(function(c){ return (c.course||"عمومی")===course; }).length;
+          var pct = Math.round((n/Math.max(1,cards.length))*100);
+          html += '<div class="bar-row"><div class="lbl">'+escapeHtml(course)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:var(--brass)"></div></div><div class="n">'+n+'</div></div>';
+        });
+      }
+    }
+    document.getElementById("boxBars").innerHTML = html;
+  }
+
+  /* ---------------- PWA install + service worker ---------------- */
+  var deferredInstallPrompt = null;
+  var installBtn = document.getElementById("btnInstallApp");
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.style.display = "inline-flex";
+  });
+
+  installBtn.addEventListener("click", function(){
+    if(!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function(){
+      deferredInstallPrompt = null;
+      installBtn.style.display = "none";
+    });
+  });
+
+  window.addEventListener("appinstalled", function(){
+    installBtn.style.display = "none";
+    toast("برنامه با موفقیت روی گوشی نصب شد 🎉");
+  });
+
+  // راهنمای نصب دستی برای iOS Safari (که از beforeinstallprompt پشتیبانی نمی‌کند)
+  (function(){
+    var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    if(isIos && !isStandalone){
+      document.getElementById("iosInstallNote").style.display = "block";
+    }
+  })();
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(err){
+        console.error("ثبت سرویس‌ورکر ناموفق بود", err);
+      });
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  load();
+  populateCourseFilter();
+  renderCabinet();
+  renderReview();
+})();
+</script>
+</body>
+</html>
